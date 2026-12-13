@@ -1,6 +1,23 @@
-fastapi>=0.118.0
-jinja2>=3.1.6
-cachetools>=6.2.0
-markdown2>=2.5.4
-latex2mathml>=3.78.1
-pygments>=2.19.2
+# Fully pinned (direct + transitive) dependencies, tested together.
+# To upgrade: bump, rebuild, run the tests, then regenerate with 'pip freeze' inside the image.
+annotated-doc==0.0.7
+annotated-types==0.8.0
+anyio==4.16.0
+cachetools==8.0.5
+click==8.5.1
+fastapi==0.168.0
+gunicorn==27.0.1
+h11==0.16.0
+idna==3.22
+Jinja2==3.1.6
+latex2mathml==3.81.1
+markdown2==2.5.6
+MarkupSafe==3.0.4
+opentelemetry-api==1.46.1
+pydantic==2.14.4
+pydantic_core==2.50.5
+Pygments==2.21.0
+starlette==1.10.0
+typing-inspection==0.4.5
+typing_extensions==4.16.0
+uvicorn==0.56.0

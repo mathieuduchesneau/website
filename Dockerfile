@@ -1,5 +1,5 @@
 # ---------- Builder stage ----------
-FROM python:3.14-slim AS builder
+FROM python:3.14.11-slim AS builder
 
 # Install build dependencies
 RUN apt-get update && apt-get install -y --no-install-recommends build-essential
@@ -12,11 +12,10 @@ COPY requirements.txt .
 
 # Upgrade pip and install dependencies into a temporary install dir
 RUN pip install --upgrade pip && \
-    pip install --no-cache-dir --prefix=/install -r requirements.txt && \
-    pip install --no-cache-dir --prefix=/install gunicorn uvicorn
+    pip install --no-cache-dir --prefix=/install -r requirements.txt
 
 # ---------- Final stage ----------
-FROM python:3.14-slim AS final
+FROM python:3.14.11-slim AS final
 COPY --from=builder /install /usr/local
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
