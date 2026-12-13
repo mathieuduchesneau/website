@@ -74,7 +74,7 @@ async def serve(request: Request, raw_path: str):
                 status_code=403,
                 detail="You do not have permission to access this resource."
             ) from e
-        return templates.TemplateResponse("content.html", context, status_code=200)
+        return templates.TemplateResponse(request, "content.html", context, status_code=200)
 
     if content_found:
         # 404 with a switch language alternative
@@ -85,4 +85,4 @@ async def serve(request: Request, raw_path: str):
         context["locale"]["e404"] = load_locale(f"{lang}/404.json")
         context["locale"]["e404"]["href"] = f"{lang}/home"
     
-    return templates.TemplateResponse("404.html", context, status_code=404)
+    return templates.TemplateResponse(request, "404.html", context, status_code=404)
