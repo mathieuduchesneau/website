@@ -1,26 +1,27 @@
 # ---------- Builder stage ----------
 FROM python:3.14.11-slim AS builder
 
-# Install build dependencies
-RUN apt-get update && apt-get install -y --no-install-recommends build-essential
+# uv, pinned by version and digest
+COPY --from=ghcr.io/astral-sh/uv:0.13.16@sha256:492bbd8e3e2c99944a4c1d7b27710e89394d969552b744997797029223094c09 /uv /bin/uv
 
-# Create and set working directory
+# Install the locked dependencies (uv.lock) into a virtual environment, using
+# the image's Python. --frozen fails the build if the lock file is not used
+# as is.
+ENV UV_PROJECT_ENVIRONMENT=/venv \
+    UV_PYTHON_DOWNLOADS=never \
+    UV_LINK_MODE=copy \
+    UV_COMPILE_BYTECODE=1
 WORKDIR /build
-
-# Copy dependency list
-COPY requirements.txt .
-
-# Upgrade pip and install dependencies into a temporary install dir
-RUN pip install --upgrade pip && \
-    pip install --no-cache-dir --prefix=/install -r requirements.txt
+COPY pyproject.toml uv.lock ./
+RUN uv sync --frozen --no-dev --no-install-project
 
 # ---------- Final stage ----------
 FROM python:3.14.11-slim AS final
-COPY --from=builder /install /usr/local
+COPY --from=builder /venv /venv
 
-ENV PYTHONDONTWRITEBYTECODE=1 \
+ENV PATH="/venv/bin:$PATH" \
+    PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
-    PIP_NO_CACHE_DIR=1 \
     HOST=0.0.0.0 \
     PORT=8000
 
