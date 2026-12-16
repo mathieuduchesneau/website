@@ -33,9 +33,12 @@ def sanitize_url_path(url_path: str) -> PurePosixPath:
 def secure_resource_resolve(url_path: Path, strict: bool = False) -> Path:
     # Can raise FileNotFoundError when strict=True
     resolved = (Settings.paths.markdown_dir / url_path).resolve(strict=strict)
+    # The base is resolved too, at each call: the contents directory may be
+    # reached through a symlink that moves (e.g. git-sync's atomic updates).
+    markdown_dir = Settings.paths.markdown_dir.resolve()
     
     try:
-        relative = resolved.relative_to(Settings.paths.markdown_dir)
+        relative = resolved.relative_to(markdown_dir)
     except ValueError:
         raise PathTraversalAttack(url_path)
     
