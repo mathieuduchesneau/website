@@ -52,9 +52,9 @@ EXPOSE ${PORT}
 # ---------- Entrypoint ----------
 CMD WORKERS=${WORKERS:-$((2 * $(nproc) + 1))} && \
     echo "Starting Gunicorn with ${WORKERS} workers" && \
-    WEBSITE_BACKEND_DIR="/backend" \
-    WEBSITE_FRONTEND_DIR="/frontend" \
-    WEBSITE_CONTENTS_DIR="/contents" \
+    WEBSITE_BACKEND_DIR="${WEBSITE_BACKEND_DIR:-/backend}" \
+    WEBSITE_FRONTEND_DIR="${WEBSITE_FRONTEND_DIR:-/frontend}" \
+    WEBSITE_CONTENTS_DIR="${WEBSITE_CONTENTS_DIR:-/contents}" \
     exec gunicorn app.main:app \
         --workers ${WORKERS} \
         --worker-class uvicorn.workers.UvicornWorker \
