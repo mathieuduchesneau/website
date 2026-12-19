@@ -1,12 +1,30 @@
 name: Build and Push official-website Image
 
+# Only changes to what goes into the image (see the Dockerfile) build it.
+# Keep both lists the same.
 on:
   push:
     branches:
       - main
+    paths:
+      - Dockerfile
+      - pyproject.toml
+      - uv.lock
+      - VERSION
+      - LICENSE
+      - app/**
+      - .github/workflows/build-and-push.yml
   pull_request:
     branches:
       - main
+    paths:
+      - Dockerfile
+      - pyproject.toml
+      - uv.lock
+      - VERSION
+      - LICENSE
+      - app/**
+      - .github/workflows/build-and-push.yml
 
 env:
   REGISTRY: ghcr.io
